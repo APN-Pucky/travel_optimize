@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/travel-core", "crates/travel-web"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/alexanderpuck/travel-optimizer"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
