@@ -280,11 +280,21 @@ Static output lands in `crates/travel-web/dist/` — any static file host will s
 
 The included workflow (`.github/workflows/ci.yml`) builds the app with Trunk on every push to
 `main` (with `--public-url` set to the repository name, so asset paths resolve correctly under
-`https://<user>.github.io/<repo>/`) and uploads it as a build artifact. Wire up
-`actions/deploy-pages` (or point Pages at the artifact) once you've confirmed the build is
-green, or deploy the `dist/` output with your tool of choice — it's static files.
+`https://<user>.github.io/<repo>/`) and, if the build is green, deploys it straight to GitHub
+Pages via `actions/deploy-pages`. The one-time setup on GitHub's side:
 
-To deploy by hand:
+1. Push this repository to GitHub.
+2. In the repo, go to **Settings → Pages** and set **Source** to **"GitHub Actions"** (not
+   "Deploy from a branch" — no `gh-pages` branch is needed).
+3. Push to `main` (or re-run the workflow). The `deploy` job only runs for pushes to `main`,
+   after `fmt`/`clippy`/`test`/`wasm` all pass, and publishes to the `github-pages` environment
+   automatically. The site URL shows up in the **Actions** run summary and under
+   **Settings → Pages**.
+
+No other configuration (branch protection, secrets, tokens) is required — `deploy-pages` uses
+the workflow's own `GITHUB_TOKEN` via OIDC (`id-token: write` in the workflow).
+
+To deploy by hand instead:
 
 ```sh
 cd crates/travel-web
